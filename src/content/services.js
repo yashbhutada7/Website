@@ -20,8 +20,27 @@ export const SERVICES = [
       "Vendor onboarding and master data",
       "Vendor statement reconciliations",
       "AP aging review and accruals",
-      "Matching bills to purchase orders and receipts",
+      "2-way and 3-way purchase order matching",
       "Month-end AP close and reporting",
+      "Duplicate bill and payment checks",
+      "Vendor bank detail change verification",
+      "Employee expenses and corporate card reconciliation",
+      "Sales tax, VAT and GST coded correctly on bills",
+      "1099 vendor tracking and W-9 collection (USA)",
+      "Vendor queries and AP inbox management",
+    ],
+    process: [
+      { title: "Capture", text: "Bills arriving by email, vendor portal or your AP tool are logged, so nothing sits unrecorded." },
+      { title: "Code and match", text: "Each bill is coded to the right account, department and tax code, and matched to the purchase order and receipt where you use them." },
+      { title: "Approve", text: "Bills are routed to your approvers in your AP tool, following the approval limits you set." },
+      { title: "Pay", text: "We prepare the payment run on your schedule. You review and release the payments." },
+      { title: "Reconcile and report", text: "Vendor statements are reconciled, the AP aging is reviewed and accruals are booked at month end." },
+    ],
+    problems: [
+      { title: "Bills stuck waiting for approval", text: "We track every open bill and follow up with approvers, so vendors are not paid late." },
+      { title: "Duplicate or incorrect payments", text: "Bills are checked for duplicates and against the PO before they reach a payment run." },
+      { title: "Vendor balances that do not agree", text: "We reconcile vendor statements so differences are found and cleared every month." },
+      { title: "Missing month-end accruals", text: "Goods and services received but not yet billed are accrued, so your P&L shows the full cost of the month." },
     ],
     whoFor:
       "Growing companies whose finance team is spending too much time chasing invoices and approvals, and businesses moving AP onto tools like Bill.com, Tipalti or NetSuite.",
@@ -39,8 +58,24 @@ export const SERVICES = [
         q: "Can you clean up an AP backlog?",
         a: "Yes. We can catch up unprocessed bills and reconcile vendor balances, then move you onto a regular weekly cycle.",
       },
+      {
+        q: "How do you protect us against fake bank detail change requests?",
+        a: "Any request to change a vendor's bank details is verified with the vendor through contact details already on file, not the details in the request, and flagged to you before the next payment run.",
+      },
+      {
+        q: "Can you manage our AP inbox and vendor questions?",
+        a: "Yes. We can work from a shared AP mailbox, log incoming bills and answer routine vendor questions on payment status.",
+      },
+      {
+        q: "Do you handle 1099s for US vendors?",
+        a: "We collect W-9 forms during vendor onboarding and track 1099-eligible payments through the year, so your year-end 1099 reporting is ready.",
+      },
+      {
+        q: "Can you work with purchase orders and 3-way matching?",
+        a: "Yes. Where you use purchase orders, we match each bill to the PO and the goods receipt before it is approved, and hold any differences for review.",
+      },
     ],
-    related: ["accounts-receivable", "month-end-close", "outsourced-bookkeeping"],
+    related: ["accounts-receivable", "ai-automation-erp", "month-end-close"],
   },
   {
     slug: "accounts-receivable",
@@ -306,6 +341,63 @@ export const SERVICES = [
     ],
     related: ["month-end-close", "management-reporting", "fractional-cfo"],
   },
+  {
+    slug: "ai-automation-erp",
+    name: "AI Automation in ERP Systems",
+    short: "Automate repetitive finance work inside NetSuite, QuickBooks or Xero, with human review built in.",
+    featured: true,
+    title: "AI Automation for ERP & Accounting Systems | NetSuite, QuickBooks, Xero | Grandeur Advisors",
+    description:
+      "AI and workflow automation for finance teams using Oracle NetSuite, QuickBooks Online, Xero and other ERP systems: invoice capture, transaction matching, approval workflows and automated reports, reviewed by a CPA-led team.",
+    h1: "AI automation for your ERP and accounting system",
+    intro:
+      "We find the repetitive work in your finance process, such as invoice entry, transaction matching and routine reports, and automate it inside the ERP you already use. A CPA-led team reviews the results, so speed never comes at the cost of accuracy.",
+    includes: [
+      "Finance process review to find what to automate",
+      "AI-assisted invoice capture and coding",
+      "Bank and transaction matching rules",
+      "Automated approval and payment workflows",
+      "Integrations between your ERP and other apps",
+      "Scheduled reports, dashboards and alerts",
+      "Exception handling with human review",
+      "Documentation and team training",
+    ],
+    process: [
+      { title: "Review", text: "We map your current finance workflows and pick the manual, repetitive steps worth automating first." },
+      { title: "Design", text: "We agree the rules, the controls and who reviews what, before anything is built." },
+      { title: "Build and test", text: "Automations are set up in a test or sandbox environment where your system offers one, and checked against real transactions." },
+      { title: "Go live", text: "We switch on in stages, with our team reviewing the output alongside the old process." },
+      { title: "Monitor and improve", text: "We watch exceptions, adjust rules and document every automation so your team understands it." },
+    ],
+    problems: [
+      { title: "Hours lost to manual data entry", text: "Invoice details are read and coded automatically, then checked by a person instead of typed in." },
+      { title: "Bank and payment matching by hand", text: "Matching rules clear the routine items, leaving your team to deal with real exceptions." },
+      { title: "Reports rebuilt every month", text: "Recurring reports and alerts are scheduled, so the numbers arrive without anyone exporting spreadsheets." },
+      { title: "Data copied between systems", text: "Your ERP is connected to the other apps you use, so the same data is not keyed in twice." },
+    ],
+    whoFor:
+      "Finance teams on NetSuite, QuickBooks Online, Xero or another ERP who spend too much time on repetitive entry and matching, and businesses that want to grow transaction volumes without growing headcount at the same pace.",
+    software: ["Oracle NetSuite", "QuickBooks Online", "Xero", "Zoho", "Odoo", "Bill.com", "Tipalti", "Dext"],
+    faqs: [
+      {
+        q: "Will automation replace our finance team?",
+        a: "No. Automation takes over repetitive steps. Your team, and ours, still review exceptions, approve payments and sign off the numbers.",
+      },
+      {
+        q: "Do we need to change our ERP?",
+        a: "No. We automate inside the system you already use, using its built-in features where possible and connecting other tools only where they add value.",
+      },
+      {
+        q: "Is our financial data safe?",
+        a: "We work under NDA, with two-factor authentication and need-to-know access. We only use tools you approve, and every automation keeps a person in the review loop.",
+      },
+      {
+        q: "Where should we start?",
+        a: "Usually with the highest-volume manual task, often bill entry or bank matching. We review your process first and recommend the steps with the clearest payback.",
+      },
+    ],
+    related: ["erp-implementation-migration", "accounts-payable", "management-reporting"],
+  },
 ];
 
 export const serviceBySlug = Object.fromEntries(SERVICES.map((s) => [s.slug, s]));
@@ -316,6 +408,7 @@ export const SERVICE_ORDER = [
   "accounts-receivable",
   "outsourced-bookkeeping",
   "erp-implementation-migration",
+  "ai-automation-erp",
   "month-end-close",
   "management-reporting",
   "fractional-cfo",

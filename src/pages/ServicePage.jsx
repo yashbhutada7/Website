@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import Icon, { SERVICE_ICONS } from "@/components/Icons";
-import { CheckList, CTA, Eyebrow, FAQ, SecurityFeatures, ServiceCards, StatsPanel } from "@/components/Sections";
+import { CheckList, CTA, Eyebrow, FAQ, FeatureGrid, SecurityFeatures, ServiceCards, StatsPanel } from "@/components/Sections";
 import { useSEO } from "@/hooks/useSEO";
 import { serviceBySlug } from "@/content/services";
 import { SOFTWARE, SOFTWARE_TEXT_ONLY, STANDARDS } from "@/content/site";
@@ -63,6 +63,44 @@ export default function ServicePage() {
           <CheckList items={s.includes} two />
         </div>
       </section>
+
+      {s.process && (
+        <section className="section alt">
+          <div className="container">
+            <div className="section-head center">
+              <h2>
+                How it <span className="hl">works</span>
+              </h2>
+              <p className="lead">A clear, repeatable process, with you in control of every approval.</p>
+            </div>
+            <ol className="steps">
+              {s.process.map((p, i) => (
+                <li key={p.title}>
+                  <span className="num" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {s.problems && (
+        <section className="section">
+          <div className="container split top">
+            <div>
+              <h2>
+                Problems we <span className="hl">solve</span>
+              </h2>
+              <p className="lead">The issues finance teams most often bring to us, and how we deal with them.</p>
+            </div>
+            <FeatureGrid items={s.problems.map((p) => ({ ...p, icon: "check" }))} />
+          </div>
+        </section>
+      )}
 
       <section className="section alt">
         <div className="container split">
