@@ -64,7 +64,7 @@ export default function Home() {
               Pick one service or hand us the whole back office. We work inside your existing systems and processes.
             </p>
           </div>
-          <ServiceCards slugs={SERVICE_ORDER} />
+          <ServiceCards slugs={SERVICE_ORDER} cols={3} />
         </div>
       </section>
 

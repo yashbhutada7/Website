@@ -17,3 +17,4 @@ CC0 or Public Domain Mark (free for commercial use, no attribution required), fo
 - svc-fractional-cfo.jpg: "Boardroom Business" by Olu Eletu, CC0, https://stocksnap.io/photo/boardroom-business-KCIU8RWM09 (via Openverse)
 - svc-erp-implementation-migration.jpg: "Servers in the Basement" by cogdogblog, CC0, https://www.flickr.com/photos/37996646802@N01/537487004 (via Openverse)
 - svc-audit-support.jpg: "Why Accounting and Bookkeeping in Montreal Important?" by seosuman32, Public Domain Mark, https://www.flickr.com/photos/196262984@N06/52619126640 (via Openverse)
+- svc-ai-automation-erp.jpg: cropped from team-at-work.jpg (Alejandro Escamilla, Unsplash License, see above). Placeholder until a real team photo is supplied.

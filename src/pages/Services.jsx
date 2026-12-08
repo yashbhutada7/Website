@@ -32,7 +32,7 @@ export default function Services() {
 
       <section className="section">
         <div className="container">
-          <ServiceCards slugs={SERVICE_ORDER} headingLevel="h2" />
+          <ServiceCards slugs={SERVICE_ORDER} headingLevel="h2" cols={3} />
         </div>
       </section>
 
