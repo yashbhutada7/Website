@@ -97,6 +97,10 @@ p { margin: 0 0 1em; }
   .mobile-nav.open { display: block; border-top: 1px solid var(--line); padding-block: 8px 20px; max-height: calc(100svh - 80px); overflow-y: auto; }
   .mobile-nav a { display: block; padding: 13px 4px; color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--line); }
   .mobile-nav .sub a { padding-left: 16px; font-weight: 400; color: var(--body); }
+  .mobile-nav .sub-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 13px 4px; background: none; border: 0; border-bottom: 1px solid var(--line); font: 600 16px var(--font); color: var(--ink); cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+  .mobile-nav .sub-toggle svg { transition: transform 0.2s; }
+  .mobile-nav .sub-toggle.on svg { transform: rotate(180deg); }
+  .mobile-nav .sub[hidden] { display: none; }
   .mobile-nav .btn { margin-top: 18px; width: 100%; border: 0; color: #fff; }
 }
 @media (max-width: 520px) { .brand small { display: none; } .brand span { font-size: 18px; } .brand img { width: 44px; height: 44px; } }

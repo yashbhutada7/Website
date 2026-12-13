@@ -112,10 +112,10 @@ export const TEAM = [
   {
     name: "Yash Bhutada",
     role: "CEO and Founder",
-    credential: "CPA",
+    credential: "CA",
     photo: "/images/team-yash.jpg",
     headline: "A visionary CEO crafting financial success with precision and passion.",
-    bio: "Yash has spent nearly a decade building robust finance functions for growing companies. He holds a Bachelor's degree in Commerce with honors (2018) and the Certified Public Accountant (CPA) designation. His expertise spans the full accounting cycle, and he brings technology into every engagement: implementing software, automating workflows, building customized systems and using data visualization to cut errors and surface insights.",
+    bio: "Yash has spent nearly a decade building robust finance functions for growing companies. He holds a Bachelor's degree in Commerce with honors (2018) and is a Chartered Accountant (CA). His expertise spans the full accounting cycle, and he brings technology into every engagement: implementing software, automating workflows, building customized systems and using data visualization to cut errors and surface insights.",
   },
   {
     name: "Sumit Bhutada",

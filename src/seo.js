@@ -106,11 +106,11 @@ const team = TEAM.map((m) => ({
   jobTitle: m.role,
   image: `${SITE_URL}${m.photo}`,
   worksFor: { "@id": ORG_ID },
-  ...(m.credential === "CPA" && {
+  ...(m.credential === "CA" && {
     hasCredential: {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "Professional certification",
-      name: "Certified Public Accountant (CPA)",
+      name: "Chartered Accountant (CA)",
     },
   }),
 }));
