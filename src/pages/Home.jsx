@@ -28,7 +28,7 @@ export default function Home() {
             <span className="tagline">Outsourced accounting, bookkeeping and financial reporting for growing businesses worldwide</span>
           </h1>
           <p className="lead">
-            A CPA-led team of 20 trusted by more than 30 clients across North America, Europe, Australia and Asia. We work in
+            A Chartered Accountant (CA)-led team of 20 trusted by more than 30 clients across North America, Europe, Australia and Asia. We work in
             your software, to US GAAP or IFRS, and in your time zone.
           </p>
           <div className="btn-row">
@@ -88,7 +88,7 @@ export default function Home() {
                   <Icon name="award" />
                 </span>
                 <span>
-                  <b>CPA-led team</b>
+                  <b>CA-led team</b>
                   <span>US GAAP and IFRS</span>
                 </span>
               </div>

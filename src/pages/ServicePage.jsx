@@ -1,11 +1,10 @@
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import Icon, { SERVICE_ICONS } from "@/components/Icons";
-import { CheckList, CTA, Eyebrow, FAQ, SecurityFeatures, ServiceCards, StatsPanel } from "@/components/Sections";
+import { CheckList, CTA, Eyebrow, FAQ, ServiceCards } from "@/components/Sections";
 import { useSEO } from "@/hooks/useSEO";
 import { serviceBySlug } from "@/content/services";
-import { SOFTWARE, SOFTWARE_TEXT_ONLY, STANDARDS } from "@/content/site";
-import Industries from "@/components/Industries";
+import { SOFTWARE, SOFTWARE_TEXT_ONLY } from "@/content/site";
 import NotFound from "@/pages/NotFound";
 
 const LOGOS = Object.fromEntries(SOFTWARE.map((s) => [s.name, s.logo]));
@@ -39,28 +38,65 @@ export default function ServicePage() {
               </Link>
             </div>
           </div>
-          <aside className="included" aria-labelledby="included-h">
-            <div className="top">
-              <span className="glyph">
-                <Icon name={SERVICE_ICONS[s.slug]} />
-              </span>
-              <h2 id="included-h">What's included</h2>
-            </div>
-            <CheckList items={s.includes.slice(0, 6)} />
-          </aside>
+          <div className="svc-hero-photo">
+            <img src={`/images/photos/svc-${s.slug}.jpg`} alt="" width="800" height="498" />
+            <span className="glyph">
+              <Icon name={SERVICE_ICONS[s.slug]} />
+            </span>
+          </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container split top">
           <div>
-            <Eyebrow>Scope</Eyebrow>
             <h2>
-              What we <span className="hl">handle</span>
+              Is this <span className="hl">right for you?</span>
             </h2>
             <p className="lead">{s.whoFor}</p>
           </div>
-          <CheckList items={s.includes} two />
+          <div className="signs">
+            <h3>Signs it's time to get help</h3>
+            <CheckList items={s.signs} />
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="container">
+          <div className="section-head">
+            <h2>
+              What we <span className="hl">handle</span>
+            </h2>
+          </div>
+          <div className="grid grid-4">
+            {s.includes.map((i) => (
+              <div className="card detail" key={i.title}>
+                <Icon name="check" />
+                <h3>{i.title}</h3>
+                <p>{i.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <h2>
+              How it <span className="hl">works</span>
+            </h2>
+          </div>
+          <ol className="steps">
+            {s.steps.map((st, n) => (
+              <li key={st.title}>
+                <span className="num">{n + 1}</span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -71,10 +107,7 @@ export default function ServicePage() {
             <h2>
               Done in the tools <span className="hl">you already use</span>
             </h2>
-            <p className="lead">
-              No new system to learn. We log in to your software and work to {STANDARDS.join(" or ")}, depending on how you
-              report.
-            </p>
+            <p className="lead">{s.softwareNote}</p>
           </div>
           <ul className="logo-grid">
             {s.software.map((name) =>
@@ -93,25 +126,6 @@ export default function ServicePage() {
       </section>
 
       <section className="section">
-        <div className="container">
-          <div className="section-head center">
-            <Eyebrow>Why Grandeur Advisors</Eyebrow>
-            <h2>
-              Your data stays <span className="hl">safe with us</span>
-            </h2>
-            <p className="lead">The same practices apply to every client, on every engagement.</p>
-          </div>
-          <SecurityFeatures />
-          <div style={{ marginTop: 40 }}>
-            <StatsPanel />
-          </div>
-          <div style={{ marginTop: 40 }}>
-            <Industries />
-          </div>
-        </div>
-      </section>
-
-      <section className="section alt">
         <div className="container split top">
           <div>
             <Eyebrow>FAQ</Eyebrow>
@@ -123,7 +137,7 @@ export default function ServicePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section alt">
         <div className="container">
           <div className="section-head">
             <Eyebrow>Related services</Eyebrow>

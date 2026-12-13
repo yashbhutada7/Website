@@ -12,7 +12,7 @@ export const PAGES = {
   "/": {
     title: "Outsourced Bookkeeping & Accounting Services | Grandeur Advisors",
     description:
-      "CPA-led outsourced bookkeeping, accounts payable and receivable, month-end close, management reporting and NetSuite services for growing businesses worldwide, with clients across North America, Europe, Australia and Asia.",
+      "Chartered Accountant (CA)-led outsourced bookkeeping, accounts payable and receivable, month-end close, management reporting and NetSuite services for growing businesses worldwide, with clients across North America, Europe, Australia and Asia.",
   },
   "/services/": {
     title: "Outsourced Accounting Services for Growing Businesses | Grandeur Advisors",
@@ -23,9 +23,9 @@ export const PAGES = {
     SERVICES.map((s) => [`/services/${s.slug}/`, { title: s.title, description: s.description }])
   ),
   "/about-us/": {
-    title: "About Us | CPA-Led Accounting Firm | Grandeur Advisors",
+    title: "About Us | Chartered Accountant-Led Accounting Firm | Grandeur Advisors",
     description:
-      "Grandeur Advisors LLP is a CPA-led outsourced accounting firm founded in 2022, with a team of 20 serving more than 30 clients across the USA, UK, Europe and Australia.",
+      "Grandeur Advisors LLP is a Chartered Accountant (CA)-led outsourced accounting firm founded in 2022, with a team of 20 serving more than 30 clients across the USA, UK, Europe and Australia.",
   },
   "/contact-us/": {
     title: "Contact Us | Grandeur Advisors",
@@ -106,11 +106,11 @@ const team = TEAM.map((m) => ({
   jobTitle: m.role,
   image: `${SITE_URL}${m.photo}`,
   worksFor: { "@id": ORG_ID },
-  ...(m.credential === "CPA" && {
+  ...(m.credential === "CA" && {
     hasCredential: {
       "@type": "EducationalOccupationalCredential",
       credentialCategory: "Professional certification",
-      name: "Certified Public Accountant (CPA)",
+      name: "Chartered Accountant (CA)",
     },
   }),
 }));

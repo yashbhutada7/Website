@@ -23,7 +23,7 @@ export default function Services() {
               Outsourced accounting <span className="hl">services</span>
             </h1>
             <p className="lead">
-              From daily bookkeeping to NetSuite migrations and fractional CFO support, our CPA-led team runs the finance
+              From daily bookkeeping to NetSuite migrations and fractional CFO support, our CA-led team runs the finance
               work that keeps your business moving.
             </p>
           </div>

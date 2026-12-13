@@ -3,7 +3,7 @@ import { COUNTRIES, STANDARDS } from "../content/site.js";
 export const HOME_FAQS = [
   {
     q: "What does Grandeur Advisors do?",
-    a: "We are a CPA-led outsourced accounting firm. Our team handles bookkeeping, accounts payable and receivable, month-end close, management reporting, fractional CFO work, audit support, and NetSuite implementation and data migration.",
+    a: "We are a Chartered Accountant (CA)-led outsourced accounting firm. Our team handles bookkeeping, accounts payable and receivable, month-end close, management reporting, fractional CFO work, audit support, and NetSuite implementation and data migration.",
   },
   {
     q: "Which countries do you work with?",

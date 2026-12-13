@@ -29,8 +29,12 @@ function Brand() {
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const [svcOpen, setSvcOpen] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setSvcOpen(false);
+  }, [pathname]);
 
   return (
     <header className="site-header">
@@ -84,8 +88,17 @@ function Header() {
         </button>
       </div>
       <nav id="mobile-nav" className={`mobile-nav container${open ? " open" : ""}`} aria-label="Mobile">
-        <Link to="/services/">Services</Link>
-        <div className="sub">
+        <button
+          type="button"
+          className={`sub-toggle${svcOpen ? " on" : ""}`}
+          aria-expanded={svcOpen}
+          aria-controls="mobile-services"
+          onClick={() => setSvcOpen((o) => !o)}
+        >
+          Services <Icon name="chevron" width="18" height="18" />
+        </button>
+        <div id="mobile-services" className="sub" hidden={!svcOpen}>
+          <Link to="/services/">All services</Link>
           {ordered.map((s) => (
             <Link key={s.slug} to={`/services/${s.slug}/`}>
               {s.name}
@@ -108,7 +121,7 @@ function Footer() {
           <div>
             <Brand />
             <p>
-              CPA-led outsourced accounting for growing businesses across North America, Europe, Australia and Asia. Bookkeeping, AP and AR,
+              CA-led outsourced accounting for growing businesses across North America, Europe, Australia and Asia. Bookkeeping, AP and AR,
               month-end close, reporting and NetSuite.
             </p>
             <div className="socials">
