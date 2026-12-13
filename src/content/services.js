@@ -127,14 +127,14 @@ export const SERVICES = [
   {
     slug: "outsourced-bookkeeping",
     name: "Outsourced Bookkeeping",
-    short: "Accurate, up-to-date books every week, kept by a CPA-led team.",
+    short: "Accurate, up-to-date books every week, kept by a CA-led team.",
     featured: true,
     title: "Outsourced Bookkeeping Services for Growing Businesses | Grandeur Advisors",
     description:
-      "Outsourced and online bookkeeping services for businesses in the USA, UK, Canada, Europe, Australia and beyond: daily transaction coding, bank reconciliations and weekly reporting in NetSuite, QuickBooks Online and Xero, by a CPA-led team.",
+      "Outsourced and online bookkeeping services for businesses in the USA, UK, Canada, Europe, Australia and beyond: daily transaction coding, bank reconciliations and weekly reporting in NetSuite, QuickBooks Online and Xero, by a CA-led team.",
     h1: "Outsourced bookkeeping services",
     intro:
-      "A CPA-led team keeps your books accurate and current, from daily transaction coding to bank reconciliations and weekly reporting, in the accounting system you already use.",
+      "A CA-led team keeps your books accurate and current, from daily transaction coding to bank reconciliations and weekly reporting, in the accounting system you already use.",
     includes: [
       { title: "Daily transaction coding", text: "Bank, card and other transactions coded to the right accounts as they come in, not in a rush at month end." },
       { title: "Bank and credit card reconciliations", text: "Every bank and card account reconciled to the statement, with unmatched items followed up." },
