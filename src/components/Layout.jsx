@@ -98,7 +98,6 @@ function Header() {
           Services <Icon name="chevron" width="18" height="18" />
         </button>
         <div id="mobile-services" className="sub" hidden={!svcOpen}>
-          <Link to="/services/">All services</Link>
           {ordered.map((s) => (
             <Link key={s.slug} to={`/services/${s.slug}/`}>
               {s.name}
@@ -152,8 +151,7 @@ function Footer() {
                 </li>
               ))}
               <li>
-                <Link to="/services/">All services</Link>
-              </li>
+                    </li>
             </ul>
           </div>
           <div>
