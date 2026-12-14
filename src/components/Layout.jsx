@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigationType } from "react-router-dom";
 import Icon, { SERVICE_ICONS } from "@/components/Icons";
 import { FIRM } from "@/content/site";
@@ -189,10 +189,23 @@ function Footer() {
 // a full reload, so without this the browser keeps the old scroll position.
 // Back/forward buttons are left alone so visitors return to where they were,
 // and links to a section (e.g. "#contact") jump to that section.
-function ScrollToTop() {
+// The new page then fades gently into place (not on the very first load, so
+// the first view stays instant for visitors and search engines).
+function usePageChange(mainRef) {
   const { pathname, hash } = useLocation();
   const navType = useNavigationType();
+  const first = useRef(true);
   useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const main = mainRef.current;
+    if (main) {
+      main.classList.remove("page-enter");
+      void main.offsetWidth; // restart the animation
+      main.classList.add("page-enter");
+    }
     if (navType === "POP") return;
     if (hash) {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
@@ -202,20 +215,52 @@ function ScrollToTop() {
       }
     }
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname, hash, navType]);
-  return null;
+  }, [pathname, hash, navType, mainRef]);
+}
+
+// Round "Back to top" button that appears once the visitor has scrolled down,
+// and glides smoothly back to the top when clicked.
+function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 700);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  const toTop = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+  return (
+    <button
+      type="button"
+      className={`to-top${show ? " show" : ""}`}
+      onClick={toTop}
+      aria-label="Back to top"
+      title="Back to top"
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
+    >
+      <Icon name="arrowUp" />
+    </button>
+  );
 }
 
 export default function Layout({ children }) {
+  const mainRef = useRef(null);
+  usePageChange(mainRef);
   return (
     <>
-      <ScrollToTop />
       <a href="#main" className="skip">
         Skip to content
       </a>
       <Header />
-      <main id="main">{children}</main>
+      <main id="main" ref={mainRef}>
+        {children}
+      </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }

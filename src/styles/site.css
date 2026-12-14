@@ -355,6 +355,17 @@ p { margin: 0 0 1em; }
 .legal { border-top: 1px solid var(--line); margin-top: 52px; padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted); }
 .wordmark { font: 900 clamp(64px, 17vw, 240px)/0.8 var(--font); letter-spacing: -0.06em; text-align: center; margin-top: 32px; background: linear-gradient(180deg, rgba(40, 51, 118, 0.12), rgba(40, 51, 118, 0)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
 
+/* New page fades gently into place after a link click */
+.page-enter { animation: page-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes page-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Back to top button */
+.to-top { position: fixed; right: 24px; bottom: 24px; z-index: 45; width: 52px; height: 52px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: var(--navy); color: #fff; box-shadow: 0 10px 24px rgba(40, 51, 118, 0.28); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.25s, transform 0.25s, visibility 0.25s, background 0.2s; }
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--teal-600); }
+.to-top svg { width: 22px; height: 22px; }
+@media (max-width: 760px) { .to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; } }
+
 /* Mobile sticky call-to-action */
 .mobile-cta { display: none; }
 @media (max-width: 760px) {
