@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigationType } from "react-router-dom";
 import Icon, { SERVICE_ICONS } from "@/components/Icons";
 import { FIRM } from "@/content/site";
 import { SERVICES, SERVICE_ORDER, serviceBySlug } from "@/content/services";
@@ -185,9 +185,31 @@ function Footer() {
   );
 }
 
+// Every link opens the new page at the top. The site changes pages without
+// a full reload, so without this the browser keeps the old scroll position.
+// Back/forward buttons are left alone so visitors return to where they were,
+// and links to a section (e.g. "#contact") jump to that section.
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  const navType = useNavigationType();
+  useEffect(() => {
+    if (navType === "POP") return;
+    if (hash) {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) {
+        el.scrollIntoView();
+        return;
+      }
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, hash, navType]);
+  return null;
+}
+
 export default function Layout({ children }) {
   return (
     <>
+      <ScrollToTop />
       <a href="#main" className="skip">
         Skip to content
       </a>
