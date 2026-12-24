@@ -46,6 +46,7 @@ export const STANDARDS = ["US GAAP", "IFRS"];
 
 // Working hours are set in India time (IST, 24-hour clock; 25 = 1 am the next day).
 // The site converts them to each region's local time, including daylight saving.
+// `local` hours are already in the region's own time and stay the same all year.
 export const TIME_ZONES = [
   {
     zone: "US Eastern",
@@ -73,9 +74,9 @@ export const TIME_ZONES = [
   },
   {
     zone: "Australia (Sydney)",
-    note: "Late afternoon and evening",
+    note: "Afternoon and evening",
     tz: "Australia/Sydney",
-    ist: [12, 21],
+    local: [12, 21],
     places: [{ tz: "Australia/Sydney" }],
   },
 ];

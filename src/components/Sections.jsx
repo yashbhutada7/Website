@@ -110,6 +110,9 @@ const IST_OFFSET = 5.5 * 3600 * 1000;
 function istHourIn(now, hour, tz) {
   const ist = new Date(now.getTime() + IST_OFFSET);
   const at = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate(), hour) - IST_OFFSET;
+  return formatHour(at, tz);
+}
+function formatHour(at, tz) {
   return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz })
     .format(at)
     .replace(/\s?([AP])M$/, (_, x) => `\u00a0${x.toLowerCase()}m`);
@@ -126,8 +129,11 @@ export function TimeZones() {
     now
       ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(now)
       : "--:--";
-  const hours = ([from, to], tz) =>
-    now ? `${istHourIn(now, from, tz)} – ${istHourIn(now, to, tz)}` : "--:-- – --:--";
+  const hours = (z, tz) => {
+    if (!now) return "--:-- – --:--";
+    const show = (h) => (z.local ? formatHour(Date.UTC(2000, 0, 1, h), "UTC") : istHourIn(now, h, tz));
+    return (z.local || z.ist).map(show).join(" – ");
+  };
   return (
     <div className="zones">
       {TIME_ZONES.map((z) => (
@@ -142,7 +148,7 @@ export function TimeZones() {
             {z.places.map((p) => (
               <div key={p.tz}>
                 {p.label && <span>{p.label}</span>}
-                <strong>{hours(z.ist, p.tz)}</strong>
+                <strong>{hours(z, p.tz)}</strong>
               </div>
             ))}
           </div>

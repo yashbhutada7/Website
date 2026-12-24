@@ -15,7 +15,7 @@ export const HOME_FAQS = [
   },
   {
     q: "What hours do you work?",
-    a: "Our main working hours follow US Eastern time. We also work comfortably with clients in the UK, Europe and Australia (from late afternoon, Sydney time).",
+    a: "Our main working hours follow US Eastern time. We also work comfortably with clients in the UK, Europe and Australia (12 pm to 9 pm, Sydney time).",
   },
   {
     q: "How do you keep our financial data secure?",
