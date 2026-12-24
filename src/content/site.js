@@ -44,11 +44,40 @@ export const INDUSTRIES = [
 
 export const STANDARDS = ["US GAAP", "IFRS"];
 
+// Working hours are set in India time (IST, 24-hour clock; 25 = 1 am the next day).
+// The site converts them to each region's local time, including daylight saving.
 export const TIME_ZONES = [
-  { zone: "US Eastern", note: "Our main working hours" },
-  { zone: "UK", note: "Daily overlap" },
-  { zone: "India (IST)", note: "Our home base" },
-  { zone: "Australia (AEST)", note: "Afternoons" },
+  {
+    zone: "US Eastern",
+    note: "Our main working hours",
+    tz: "America/New_York",
+    ist: [16, 25],
+    places: [{ tz: "America/New_York" }],
+  },
+  {
+    zone: "UK & Europe",
+    note: "Current time in London",
+    tz: "Europe/London",
+    ist: [14, 22],
+    places: [
+      { label: "UK", tz: "Europe/London" },
+      { label: "Germany", tz: "Europe/Berlin" },
+    ],
+  },
+  {
+    zone: "India (IST)",
+    note: "Our home base",
+    tz: "Asia/Kolkata",
+    ist: [12, 25],
+    places: [{ tz: "Asia/Kolkata" }],
+  },
+  {
+    zone: "Australia (Sydney)",
+    note: "Late afternoon and evening",
+    tz: "Australia/Sydney",
+    ist: [12, 21],
+    places: [{ tz: "Australia/Sydney" }],
+  },
 ];
 
 export const SECURITY = [

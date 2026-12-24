@@ -105,31 +105,46 @@ export function SecurityFeatures() {
   );
 }
 
-const TZ = ["America/New_York", "Europe/London", "Asia/Kolkata", "Australia/Sydney"];
+const IST_OFFSET = 5.5 * 3600 * 1000;
+// Turns an hour of today's date in India into the local time of another zone.
+function istHourIn(now, hour, tz) {
+  const ist = new Date(now.getTime() + IST_OFFSET);
+  const at = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate(), hour) - IST_OFFSET;
+  return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", hour12: true, timeZone: tz })
+    .format(at)
+    .replace(/\s?([AP])M$/, (_, x) => `\u00a0${x.toLowerCase()}m`);
+}
 export function TimeZones() {
-  // Clocks are filled in the browser so the pre-rendered page stays identical.
+  // Times are filled in the browser so the pre-rendered page stays identical.
   const [now, setNow] = useState(null);
   useEffect(() => {
     setNow(new Date());
     const t = setInterval(() => setNow(new Date()), 30000);
     return () => clearInterval(t);
   }, []);
-  const fmt = (tz) => {
-    if (!now) return "--:--";
-    try {
-      return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(now);
-    } catch {
-      return "--:--";
-    }
-  };
+  const clock = (tz) =>
+    now
+      ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(now)
+      : "--:--";
+  const hours = ([from, to], tz) =>
+    now ? `${istHourIn(now, from, tz)} – ${istHourIn(now, to, tz)}` : "--:-- – --:--";
   return (
     <div className="zones">
-      {TIME_ZONES.map((z, i) => (
-        <div className={`zone${i === 0 ? " main" : ""}`} key={z.zone}>
+      {TIME_ZONES.map((z) => (
+        <div className="zone" key={z.zone}>
           <b>{z.zone}</b>
           <small>{z.note}</small>
-          <div className="clock" aria-label={`Current time in ${z.zone}`}>
-            {fmt(TZ[i])}
+          <div className="clock" role="img" aria-label={`Current time: ${clock(z.tz)}`}>
+            {clock(z.tz)}
+          </div>
+          <div className="hours">
+            <small>Our hours in your time</small>
+            {z.places.map((p) => (
+              <div key={p.tz}>
+                {p.label && <span>{p.label}</span>}
+                <strong>{hours(z.ist, p.tz)}</strong>
+              </div>
+            ))}
           </div>
         </div>
       ))}

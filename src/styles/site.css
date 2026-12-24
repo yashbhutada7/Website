@@ -241,13 +241,14 @@ p { margin: 0 0 1em; }
 
 /* Time zones */
 .zones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.zone { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
-.zone.main { background: var(--grad); border-color: transparent; color: #e7ecff; }
-.zone.main b, .zone.main .clock { color: #fff; }
-.zone.main small { color: #cfe9f0; }
-.zone b { display: block; font-size: 17px; color: var(--ink); }
-.zone small { color: var(--muted); font-size: 14px; }
-.zone .clock { font: 800 38px/1 var(--font); letter-spacing: -0.03em; margin-top: 14px; color: var(--navy); font-variant-numeric: tabular-nums; }
+@media (max-width: 480px) { .zones { grid-template-columns: 1fr; } }
+.zone { background: var(--grad); border-radius: 18px; padding: 20px 22px; color: #fff; }
+.zone b { display: block; font-size: 17px; }
+.zone small { color: #fff; font-size: 14px; }
+.zone .clock { font: 800 38px/1 var(--font); letter-spacing: -0.03em; margin-top: 14px; font-variant-numeric: tabular-nums; }
+.zone .hours { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.35); }
+.zone .hours span { display: block; font-size: 14px; margin-top: 6px; }
+.zone .hours strong { display: block; font-size: 16px; line-height: 1.4; }
 
 /* Team */
 .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
