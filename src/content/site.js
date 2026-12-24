@@ -55,7 +55,7 @@ export const TIME_ZONES = [
   { zone: "Germany", note: "Berlin", tz: "Europe/Berlin", ist: [14, 22] },
   { zone: "Portugal", note: "Lisbon", tz: "Europe/Lisbon", ist: [14, 22] },
   { zone: "Australia", note: "Sydney", tz: "Australia/Sydney", local: [12, 21] },
-  { zone: "Thailand", note: "Bangkok", tz: "Asia/Bangkok" },
+  { zone: "Thailand", note: "Bangkok", tz: "Asia/Bangkok", ist: [11, 20] },
   { zone: "India", note: "Our home base", tz: "Asia/Kolkata" },
 ];
 
