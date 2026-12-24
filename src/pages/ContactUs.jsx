@@ -138,10 +138,18 @@ export default function ContactUs() {
                 </div>
               </div>
             </div>
-            <h2 style={{ fontSize: 24, marginTop: 36 }}>Our working hours</h2>
-            <TimeZones />
           </div>
           <ContactForm />
+        </div>
+      </section>
+
+      <section className="section alt" aria-labelledby="hours-title">
+        <div className="container">
+          <div className="section-head center">
+            <h2 id="hours-title">Our working hours</h2>
+            <p className="lead">The time now in each country, and when our team is at work in your local time.</p>
+          </div>
+          <TimeZones />
         </div>
       </section>
     </>
