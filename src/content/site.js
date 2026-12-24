@@ -47,38 +47,16 @@ export const STANDARDS = ["US GAAP", "IFRS"];
 // Working hours are set in India time (IST, 24-hour clock; 25 = 1 am the next day).
 // The site converts them to each region's local time, including daylight saving.
 // `local` hours are already in the region's own time and stay the same all year.
+// A box with no hours shows only the current time.
 export const TIME_ZONES = [
-  {
-    zone: "US Eastern",
-    note: "Our main working hours",
-    tz: "America/New_York",
-    ist: [16, 25],
-    places: [{ tz: "America/New_York" }],
-  },
-  {
-    zone: "UK & Europe",
-    note: "Current time in London",
-    tz: "Europe/London",
-    ist: [14, 22],
-    places: [
-      { label: "UK", tz: "Europe/London" },
-      { label: "Germany", tz: "Europe/Berlin" },
-    ],
-  },
-  {
-    zone: "India (IST)",
-    note: "Our home base",
-    tz: "Asia/Kolkata",
-    ist: [12, 25],
-    places: [{ tz: "Asia/Kolkata" }],
-  },
-  {
-    zone: "Australia (Sydney)",
-    note: "Afternoon and evening",
-    tz: "Australia/Sydney",
-    local: [12, 21],
-    places: [{ tz: "Australia/Sydney" }],
-  },
+  { zone: "United States", note: "US Eastern", tz: "America/New_York", ist: [16, 25] },
+  { zone: "Canada", note: "Toronto", tz: "America/Toronto", ist: [16, 25] },
+  { zone: "United Kingdom", note: "London", tz: "Europe/London", ist: [14, 22] },
+  { zone: "Germany", note: "Berlin", tz: "Europe/Berlin", ist: [14, 22] },
+  { zone: "Portugal", note: "Lisbon", tz: "Europe/Lisbon", ist: [14, 22] },
+  { zone: "Australia", note: "Sydney", tz: "Australia/Sydney", local: [12, 21] },
+  { zone: "Thailand", note: "Bangkok", tz: "Asia/Bangkok" },
+  { zone: "India", note: "Our home base", tz: "Asia/Kolkata" },
 ];
 
 export const SECURITY = [

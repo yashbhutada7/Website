@@ -129,29 +129,26 @@ export function TimeZones() {
     now
       ? new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz }).format(now)
       : "--:--";
-  const hours = (z, tz) => {
+  const hours = (z) => {
     if (!now) return "--:-- – --:--";
-    const show = (h) => (z.local ? formatHour(Date.UTC(2000, 0, 1, h), "UTC") : istHourIn(now, h, tz));
+    const show = (h) => (z.local ? formatHour(Date.UTC(2000, 0, 1, h), "UTC") : istHourIn(now, h, z.tz));
     return (z.local || z.ist).map(show).join(" – ");
   };
   return (
     <div className="zones">
       {TIME_ZONES.map((z) => (
         <div className="zone" key={z.zone}>
-          <b>{z.zone}</b>
+          <h3>{z.zone}</h3>
           <small>{z.note}</small>
           <div className="clock" role="img" aria-label={`Current time: ${clock(z.tz)}`}>
             {clock(z.tz)}
           </div>
-          <div className="hours">
-            <small>Our hours in your time</small>
-            {z.places.map((p) => (
-              <div key={p.tz}>
-                {p.label && <span>{p.label}</span>}
-                <strong>{hours(z, p.tz)}</strong>
-              </div>
-            ))}
-          </div>
+          {(z.ist || z.local) && (
+            <div className="hours">
+              <small>Our hours in your time</small>
+              <strong>{hours(z)}</strong>
+            </div>
+          )}
         </div>
       ))}
     </div>
